@@ -2,7 +2,7 @@
 
 One static page, many students. `index.html` reads `?s=<slug>`, loads `students/<slug>.js`, and builds the questionnaire and live CV from it. No build step, no server code. The site lives in `public/`.
 
-Student link: `https://<your-site>.onrender.com/?s=albert`
+Student links: `https://<your-site>.onrender.com/?s=albert`, `?s=jamie`, `?s=art`
 
 ## Deploying on Render
 

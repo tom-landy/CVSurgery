@@ -18,11 +18,11 @@ cv:`
 {{contact|phone | email | town}}
 
 ## PERSONAL PROFILE
-I'm a first-year T-Level Management and Administration student at Bexhill 6th Form College, looking for an industry placement where I can learn how the finance side of a business works. I work part-time in a kitchen at {{job.first|workplace}} alongside college, I've completed my Duke of Edinburgh Bronze Award and a Dallaglio RugbyWorks leadership qualification, and I volunteer as a young leader with my local Scout group.
+I'm a first-year T-Level Management and Administration student at Bexhill College, looking for an industry placement where I can learn how the finance side of a business works. I work part-time in a kitchen at {{job.first|workplace}} alongside college, I've completed my Duke of Edinburgh Bronze Award and a Dallaglio RugbyWorks leadership qualification, and I volunteer as a young leader with my local Scout group.
 
 ## KEY ACHIEVEMENTS
 - Dallaglio RugbyWorks leadership qualification: {{dallaglio|when, the tasks, what you did as leader, result}}
-- Duke of Edinburgh Bronze Award: {{dofe|when, volunteering, skill, physical, expedition}}
+- Duke of Edinburgh Bronze Award, including six months of volunteering: {{dofe|when, volunteering, skill, physical, expedition}}
 - Scout young leader: {{scouts|group, since when, ages, numbers, example activity}}
 - Grade 6 in GCSE Maths and Geography
 
@@ -34,7 +34,7 @@ I'm a first-year T-Level Management and Administration student at Bexhill 6th Fo
 - {{tui|when, platform, tasks, outcome}}
 
 ## EDUCATION
-**Bexhill 6th Form College**, September 2026 to present
+**Bexhill College**, September 2026 to present
 T-Level Management and Administration
 
 **Bexhill Academy**

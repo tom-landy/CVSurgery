@@ -20,7 +20,7 @@ cv:`
 {{contact|phone | email | town}}
 
 ## PERSONAL PROFILE
-I'm in my first year of a T-Level in Management and Administration at Bexhill 6th Form College. I've captained {{club.first|club name}} for five years and completed work experience at {{wexp.first|employer}}. I'm confident speaking to customers, I learn quickly, and I'm used to a team relying on me. I'm looking for a part-time role near home where I can bring the same reliability I show on and off the pitch.
+I'm in my first year of a T-Level in Management and Administration at Bexhill College. I've captained {{club.first|club name}} for five years and completed work experience at {{wexp.first|employer}}. I'm confident speaking to customers, I learn quickly, and I'm used to a team relying on me. I'm looking for a part-time role near home where I can bring the same reliability I show on and off the pitch.
 
 ## KEY ACHIEVEMENTS
 - Captain of {{club|club, age group, since when}}. {{results|squad size and team achievements}}
@@ -34,7 +34,7 @@ I'm in my first year of a T-Level in Management and Administration at Bexhill 6t
 - Adaptable: picked up new tasks quickly in an unfamiliar workplace
 
 ## EDUCATION
-**Bexhill 6th Form College**, September 2026 to present
+**Bexhill College**, September 2026 to present
 T-Level Management and Administration, working towards Distinction
 
 **{{school|school name and years}}**

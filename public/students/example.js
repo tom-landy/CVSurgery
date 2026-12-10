@@ -14,7 +14,7 @@ cv:`
 {{contact|phone | email | town}}
 
 ## PERSONAL PROFILE
-I'm a first-year T-Level student at Bexhill 6th Form College and I work part-time at {{job.first|employer}}.
+I'm a first-year T-Level student at Bexhill College and I work part-time at {{job.first|employer}}.
 
 ## WORK EXPERIENCE
 **{{job|employer, town, since when}}**
