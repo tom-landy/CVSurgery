@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Build your CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--sl:light-dark(#55606b,#a3adb7);--ln:light-dark(#dfe3e8,#2a3139);--y:#ffd84a;--card:light-dark(#f6f7f9,#181e25);--paper:light-dark(#fff,#1b2129);--gap:light-dark(#b4232c,#ff8a8a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1280px;margin:0 auto}
+h1{font-size:clamp(30px,4.5vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:800}
+.top p{max-width:66ch;color:var(--sl);margin:0}
+.prog{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.bar{flex:1 1 220px;height:12px;background:var(--card);border-radius:6px;overflow:hidden;border:1px solid var(--ln)}
+.bar i{display:block;height:100%;width:0;background:var(--y);transition:width .3s}
+.prog b{white-space:nowrap}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-top:0}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.q{border-top:1px solid var(--ln);padding:20px 0}
+.q:first-child{border-top:0;padding-top:0}
+.q label{display:block;font-weight:700;font-size:17px;margin-bottom:4px}
+.q .n{display:inline-block;min-width:28px;height:28px;line-height:28px;text-align:center;border-radius:14px;background:var(--y);color:#101418;font-size:14px;margin-right:8px}
+.q.done .n{background:var(--ink);color:var(--y)}
+.q .h{color:var(--sl);font-size:14px;margin:0 0 10px}
+textarea,input{width:100%;font:16px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical;min-height:84px}
+textarea:focus,input:focus{outline:3px solid var(--y);outline-offset:1px;border-color:transparent}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{font:700 15px Manrope,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.alt{background:transparent;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.msg{font-size:14px;color:var(--sl);min-height:20px;margin-top:8px}
+.cvbox{position:sticky;top:16px}
+@media(max-width:900px){.cvbox{position:static}}
+.cv{background:var(--paper);border:1px solid var(--ln);border-radius:4px;padding:clamp(18px,3vw,34px);box-shadow:0 10px 30px -18px rgba(16,20,24,.35);font-size:14px;line-height:1.5;max-height:calc(100vh - 120px);overflow:auto}
+@media(max-width:900px){.cv{max-height:none}}
+.cv h3{font-size:22px;margin:0;letter-spacing:.02em}
+.cv h3+p{color:var(--sl);margin:2px 0 12px;font-size:13px}
+.cv h4{font-size:13px;margin:14px 0 4px;padding:2px 6px;background:var(--y);color:#101418;display:inline-block}
+.cv p{margin:0 0 6px}
+.cv ul{margin:0 0 6px;padding-left:18px}
+.cv .gap{color:var(--gap);font-style:italic}
+.lab{font-size:13px;color:var(--sl);margin:0 0 8px}
+.err{max-width:60ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  @page{margin:16mm}
+  body{background:#fff;color:#101418}
+  .top,form,.lab{display:none!important}
+  .band{padding:0;max-width:none}
+  .wrap{display:block}
+  .cvbox{position:static}
+  .cv{border:0;box-shadow:none;padding:0;max-height:none;overflow:visible;background:#fff;color:#101418;font-size:11pt}
+  .cv h3+p{color:#444}
+  .cv h4{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cv li,.cv p{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// Each student file in students/ calls CVS.add({...}). See README.md for the format.
+window.CVS={cfg:null,add(c){this.cfg=c}};
+(function(){
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fail=t=>{app.innerHTML=`<div class="band err"><h1>Build your CV</h1><p>${t}</p></div>`};
+const slug=(new URLSearchParams(location.search).get('s')||'').toLowerCase();
+if(!/^[a-z0-9-]{1,60}$/.test(slug)){fail('This page needs the link your teacher sent you. Check you copied all of it, including the part after the question mark.');return}
+const sc=document.createElement('script');
+sc.src='students/'+slug+'.js';
+sc.onerror=()=>fail('That link does not match a CV. Ask your teacher to send it again.');
+sc.onload=()=>CVS.cfg?start(CVS.cfg):fail('That CV file is broken. Tell your teacher.');
+document.head.appendChild(sc);
+
+function start(C){
+ const Q=C.questions, total=Q.length, teacher=C.teacher||'your teacher';
+ const K='cvs-'+slug;
+ document.title=C.title||'Build your CV';
+ let A={};
+ try{A=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){A={}}
+ const v=k=>(A[k]||'').trim();
+ const lines=k=>v(k).split(/\n+/).map(s=>s.trim().replace(/^[-•*]\s*/,'')).filter(Boolean);
+
+ app.innerHTML=`<div class="band top"><h1>${esc(C.title||'Build your CV')}</h1>
+<p>${esc(C.intro||`Answer each question in your own words. Short answers are fine, but be specific: names, numbers and dates make a CV stand out. Your CV fills in on the right as you type. When you're done, press Copy my answers and send them to ${teacher}.`)}</p>
+<div class="prog"><div class="bar"><i id="pb"></i></div><b id="pt"></b></div></div>
+<div class="band wrap"><form id="f" autocomplete="off"></form>
+<div class="cvbox"><p class="lab">Your CV so far. Red text shows a gap still to fill.</p><div class="cv" id="cv"></div></div></div>`;
+
+ const f=document.getElementById('f');
+ f.innerHTML=Q.map((q,i)=>`<div class="q" id="w-${q.id}"><label for="${q.id}"><span class="n">${i+1}</span>${esc(q.q)}</label>${q.hint?`<p class="h" id="h-${q.id}">${esc(q.hint)}</p>`:''}${q.short?`<input id="${q.id}" aria-describedby="h-${q.id}">`:`<textarea id="${q.id}" aria-describedby="h-${q.id}"></textarea>`}</div>`).join('')+
+ `<div class="btns"><button type="button" id="ca">Copy my answers</button><button type="button" class="alt" id="cc">Copy the CV</button><button type="button" class="alt" id="cp">Print or save as PDF</button><button type="button" class="alt" id="cd">Download answers</button><button type="button" class="alt" id="cl">Clear</button></div><p class="msg" id="msg" role="status"></p>`;
+ Q.forEach(q=>{const el=document.getElementById(q.id);el.value=A[q.id]||'';el.addEventListener('input',()=>{A[q.id]=el.value;save();render()})});
+ f.addEventListener('submit',e=>e.preventDefault());
+ function save(){try{localStorage.setItem(K,JSON.stringify(A))}catch(e){}}
+
+ // Template: see README.md. {{id|gap}}, {{id.first|gap}}, {{id.upper|gap}}, "- {{id.lines|gap}}", {{?id}}...{{/id}}
+ const gap=t=>`<span class="gap">[${esc(t)}]</span>`;
+ function field(spec){
+  const m=spec.match(/^\s*([\w-]+)(?:\.(\w+))?\s*(?:\|(.*))?$/s);
+  if(!m)return esc('{{'+spec+'}}');
+  const [,id,mod,hint]=m, val=v(id), g=gap(hint||id);
+  if(!val)return g;
+  if(mod==='first')return esc(val.split(',')[0].trim());
+  if(mod==='upper')return esc(val.toUpperCase());
+  return esc(val.replace(/\s*\n+\s*/g,'; '));
+ }
+ function inline(s){
+  const toks=[];
+  s=s.replace(/\{\{(.*?)\}\}/g,(_,x)=>{toks.push(field(x));return `${toks.length-1}`});
+  s=esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  return s.replace(/(\d+)/g,(_,i)=>toks[i]);
+ }
+ function build(){
+  let t=C.cv.replace(/\{\{\?([\w-]+)\}\}([\s\S]*?)\{\{\/\1\}\}/g,(_,id,body)=>v(id)?body:'');
+  const out=[];let ul=[],para=[];
+  const flush=()=>{if(ul.length){out.push(`<ul>${ul.join('')}</ul>`);ul=[]}if(para.length){out.push(`<p>${para.join('<br>')}</p>`);para=[]}};
+  for(const raw of t.split('\n')){
+   const L=raw.trim();
+   if(!L){flush();continue}
+   if(L.startsWith('## ')){flush();out.push(`<h4>${inline(L.slice(3))}</h4>`);continue}
+   if(L.startsWith('# ')){flush();out.push(`<h3>${inline(L.slice(2))}</h3>`);continue}
+   if(L.startsWith('- ')){
+    if(para.length){out.push(`<p>${para.join('<br>')}</p>`);para=[]}
+    const m=L.match(/^- \{\{\s*([\w-]+)\.lines\s*(?:\|(.*?))?\}\}$/);
+    if(m){const ls=lines(m[1]);ul.push(...(ls.length?ls.map(x=>`<li>${esc(x)}</li>`):[`<li>${gap(m[2]||m[1])}</li>`]))}
+    else ul.push(`<li>${inline(L.slice(2))}</li>`);
+    continue;
+   }
+   if(ul.length){out.push(`<ul>${ul.join('')}</ul>`);ul=[]}
+   para.push(inline(L));
+  }
+  flush();
+  return out.join('\n');
+ }
+ const cv=document.getElementById('cv');
+ function render(){
+  cv.innerHTML=build();
+  let n=0;Q.forEach(q=>{const d=!!v(q.id);if(d)n++;document.getElementById('w-'+q.id).classList.toggle('done',d)});
+  document.getElementById('pb').style.width=(n/total*100)+'%';
+  document.getElementById('pt').textContent=`${n} of ${total} answered`;
+ }
+ const msg=t=>{document.getElementById('msg').textContent=t};
+ const gaps=()=>cv.querySelectorAll('.gap').length;
+ const gapNote=()=>{const n=gaps();return n?` It still has ${n} gap${n>1?'s':''} in red: fill ${n>1?'them':'it'} in before you send it anywhere.`:''};
+ const answersText=()=>(v(C.nameField||'name')||C.student||'Student')+': CV answers\n\n'+Q.map((q,i)=>`${i+1}. ${q.q}\n${v(q.id)||'(no answer)'}`).join('\n\n');
+ async function copyText(text,ok){
+  try{await navigator.clipboard.writeText(text);msg(ok)}
+  catch(e){msg('Copy was blocked. Use Download answers instead, or select the text and copy it yourself.')}
+ }
+ document.getElementById('ca').addEventListener('click',()=>copyText(answersText(),`Answers copied. Paste them into an email or Teams message to ${teacher}.`));
+ document.getElementById('cc').addEventListener('click',async()=>{
+  const ok='CV copied. Paste it into Word: headings and bullet points come with it.'+gapNote();
+  try{
+   const html=`<div style="font-family:Calibri,Arial,sans-serif;font-size:11pt">${cv.innerHTML}</div>`;
+   await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([cv.innerText],{type:'text/plain'})})]);
+   msg(ok);
+  }catch(e){copyText(cv.innerText,ok)}
+ });
+ document.getElementById('cp').addEventListener('click',()=>{const n=gapNote();if(n)msg(n.trim());window.print()});
+ document.getElementById('cd').addEventListener('click',()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answersText()],{type:'text/plain'}));
+  a.download=`cv-answers-${slug}.txt`;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  msg(`Answers downloaded. Attach the file to an email or Teams message to ${teacher}.`);
+ });
+ const cl=document.getElementById('cl');let tm;
+ cl.addEventListener('click',()=>{
+  if(cl.dataset.armed){A={};save();Q.forEach(q=>document.getElementById(q.id).value='');render();msg('Cleared.');delete cl.dataset.armed;cl.textContent='Clear';clearTimeout(tm)}
+  else{cl.dataset.armed='1';cl.textContent='Press again to clear';tm=setTimeout(()=>{delete cl.dataset.armed;cl.textContent='Clear'},3000)}
+ });
+ render();
+}
+})();
+</script>
+</body>
+</html>
