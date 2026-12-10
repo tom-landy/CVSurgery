@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: cvsurgery
+    runtime: static
+    branch: main
+    buildCommand: echo "No build step"
+    staticPublishPath: ./public
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex
+      - path: /students/*
+        name: Cache-Control
+        value: no-cache

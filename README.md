@@ -1,12 +1,16 @@
 # CV Surgery
 
-One static page, many students. `index.html` reads `?s=<slug>`, loads `students/<slug>.js`, and builds the questionnaire and live CV from it. No build step, no server code: it runs on GitHub Pages or any static host.
+One static page, many students. `index.html` reads `?s=<slug>`, loads `students/<slug>.js`, and builds the questionnaire and live CV from it. No build step, no server code. The site lives in `public/`.
 
-Student link: `https://<host>/?s=albert`
+Student link: `https://<your-site>.onrender.com/?s=albert`
+
+## Deploying on Render
+
+`render.yaml` is a Render Blueprint for a static site serving `public/` from `main`. In Render: New, Blueprint, pick this repo, Apply. Every push to `main` redeploys. Pages are sent with `X-Robots-Tag: noindex`, and student config files with `no-cache`, so edits show up straight away.
 
 ## Adding a student
 
-Copy `students/example.js` to `students/<slug>.js` (lowercase letters, numbers, hyphens) and edit it. Answers save in the student's browser, keyed by slug.
+Copy `public/students/example.js` to `public/students/<slug>.js` (lowercase letters, numbers, hyphens) and edit it. Answers save in the student's browser, keyed by slug.
 
 **This repo is public.** Never put a student's address, phone or email in a config file. Ask for them as a question instead, as the examples do. Use a slug that isn't the student's full name.
 
